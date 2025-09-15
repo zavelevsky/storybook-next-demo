@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ProductCard } from '../../components/product/ProductCard';
 import { Button, Card, CardContent } from '../../components/ui';
@@ -8,9 +8,9 @@ import { products, categories } from '../../data/products';
 import { Product } from '../../types/product';
 
 /**
- * Products page with filtering and search functionality
+ * Products page content component
  */
-export default function ProductsPage() {
+function ProductsPageContent() {
   const searchParams = useSearchParams();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -234,5 +234,25 @@ export default function ProductsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * Products page with filtering and search functionality
+ */
+export default function ProductsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p className="text-gray-600">Loading products...</p>
+          </div>
+        </div>
+      }
+    >
+      <ProductsPageContent />
+    </Suspense>
   );
 }

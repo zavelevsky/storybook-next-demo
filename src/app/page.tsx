@@ -106,10 +106,10 @@ export default function Home() {
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white-900 mb-4">
+            <h2 className="text-3xl font-bold text-green-900 mb-4">
               Featured Products
             </h2>
-            <p className="text-lg text-white-600">
+            <p className="text-lg text-green-600">
               Discover our most popular and highly-rated products
             </p>
           </div>
@@ -164,7 +164,9 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Free Shipping</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                Free Shipping
+              </h3>
               <p className="text-gray-600">Free shipping on orders over $50</p>
             </div>
 
@@ -184,7 +186,9 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Quality Guarantee</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                Quality Guarantee
+              </h3>
               <p className="text-gray-600">30-day money-back guarantee</p>
             </div>
 
@@ -204,7 +208,9 @@ export default function Home() {
                   />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">24/7 Support</h3>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                24/7 Support
+              </h3>
               <p className="text-gray-600">Round-the-clock customer support</p>
             </div>
           </div>
