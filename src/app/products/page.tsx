@@ -17,13 +17,25 @@ function ProductsPageContent() {
   const [sortBy, setSortBy] = useState<string>('name');
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 3000]);
 
+  // Fallback for when searchParams is null (e.g., in Storybook)
+  const safeSearchParams = searchParams || {
+    get: () => null,
+    has: () => false,
+    getAll: () => [],
+    keys: () => [],
+    values: () => [],
+    entries: () => [],
+    forEach: () => {},
+    toString: () => '',
+  };
+
   // Initialize filters from URL parameters
   useEffect(() => {
-    const category = searchParams.get('category');
+    const category = safeSearchParams.get('category');
     if (category) {
       setSelectedCategory(category);
     }
-  }, [searchParams]);
+  }, [safeSearchParams]);
 
   const filteredProducts = useMemo(() => {
     let filtered = products;
